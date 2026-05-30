@@ -18,6 +18,13 @@ just repoints the data location per user — see "Architecture" below).
 |--------|--------|----------------|
 | [`ai-foundations/`](ai-foundations/) | 🟢 Active | From the Multilayer Perceptron up to modern LLMs — backprop, PyTorch, CNNs, Transformers, LLMs, Diffusion. Intuition-first, beginner-friendly. |
 | [`agents101/`](agents101/) | 🟢 Active | Operator-level training on local AI agents: run, extend, coordinate, schedule, message, oversee, debug, containerize. Hermes-agent as case study. Hands-on; ~12 sessions. |
+| [`crypto-foundations/`](crypto-foundations/) | 🟢 Active | From "what's a public key?" to a hardened personal workflow: GPG, signing, SSH, TLS basics, password hashing, encrypted backups, 2FA, full-disk encryption. Intuition + commands; ~25 sessions. |
+| [`ai-miracle-decade-plus/`](ai-miracle-decade-plus/) | 🟢 Active | Self-paced traversal of 40 landmark AI papers (2006 → 2023) — DBN through GPT-4, with cross-cutting concept-page stops. No time budget; side quests first-class. Links to arXiv + the music423-2023 meta-wiki. |
+| [`quantum-states/`](quantum-states/) | 🟢 Active | From bra/ket notation to density matrices, partial traces, and decoherence. Assumes linear algebra, complex numbers, basic Newtonian + a little prior QM. Every abstract object pinned to a worked qubit example; NumPy/SymPy as the oracle. ~25 sessions. |
+| [`flow-matching/`](flow-matching/) | 🟢 Active | From ODEs as generative models to modern simulation-free training: Lipman's Conditional Flow Matching, Liu's Rectified Flow, Tong's OT-CFM. Assumes ODEs, basic probability, and some PyTorch. Every formalism pinned to a 2-D toy distribution; tracks the three foundational papers in `/l/dttd/FlowStuff/`. ~25 sessions. |
+| [`buddhism-early-philosophy/`](buddhism-early-philosophy/) | 🟢 Active | Doctrinal foundations of early (pre-Mahāyāna) Buddhism from the Pali Canon: Four Noble Truths, Three Marks, Five Aggregates, Dependent Origination, *nibbāna*. Philosophy only — practice and devotional material out of scope. Every doctrine pinned to a 10-second moment of experience; named suttas read on SuttaCentral. ~40 sessions. |
+| [`room-acoustics/`](room-acoustics/) | 🟢 Active | From "what is a pressure wave?" to evaluating real performance and speech spaces (concert halls, auditoria, conference rooms). The Schroeder frequency — wave-below / ray-above — is the keystone; everything is pinned to one shoebox room analyzed both ways, plus a concert-hall foil. Builds the background behind a real Treble-vs-Odeon question, then goes further to measuring rooms (RT60, C80, STI) in Python / REW. New to acoustics; some signal-processing comfort helps. ~30 sessions. |
+| `buddhism-mahayana-philosophy/` | ⚪ Planned | Mahāyāna view, building on early philosophy: emptiness (*śūnyatā*) via Prajñāpāramitā (Heart, Diamond), Madhyamaka (Nāgārjuna), Yogācāra, Buddha-nature. |
 | `claude-code-and-tools/` | ⚪ Planned | Using Claude Code effectively: commands, hooks, skills, MCP, subagents, scheduled/remote agents. |
 | `claude-app/` | ⚪ Planned | Getting the most out of the Claude app: projects, connectors, workflows. |
 | _more to come_ | ⚪ Planned | |
@@ -54,8 +61,14 @@ a Slack DM) so the day's session is easy to remember — see the course folder.
 
 ## Authoring a new course
 
-Copy an existing course folder, replace `curriculum.md` with the new syllabus,
-adjust `progress.template.md` and `CLAUDE.md` for the new subject, and update the
-course id used in that course's `.claude/commands/lesson.md`. No personal state to
-reset — it never lived in the repo. The `/lesson` command and teaching loop are
-reusable as-is.
+Copy [`course-template/`](course-template/) and follow the checklist in its
+[`README.md`](course-template/README.md). Short version:
+
+1. `cp -r course-template <new-course-id>` and `cd` into it.
+2. Delete the template's `README.md` (it's authoring instructions, not learner content).
+3. Find/replace `{{COURSE-ID}}`, `{{COURSE TITLE}}`, and `{{ONE-LINE SCOPE}}` in the new folder.
+4. Rewrite `curriculum.md` with your syllabus; adjust `progress.template.md` learner-profile fields and environment checkboxes.
+5. Add a row to the *Courses* table above.
+
+No personal state to reset — it never lived in the repo. The `/lesson` command and
+teaching loop are reusable as-is.
