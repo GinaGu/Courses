@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.ginagu.courses.ailesson</string>
+
+    <!-- The script that pops the daily dialog. Edit this path if the repo
+         lives somewhere other than ~/Documents/GitHub/Courses on this Mac. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/ginagu/Documents/GitHub/Courses/ai-foundations/.tools/notify.sh</string>
+    </array>
+
+    <!-- Fire once a day at 11:00 local time. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>11</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <!-- Do NOT run on load; only at the scheduled time. -->
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/ginagu/Documents/GitHub/Courses/ai-foundations/.tools/notify.log</string>
+</dict>
+</plist>

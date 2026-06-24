@@ -34,6 +34,14 @@ each phrase onto the Schroeder frequency) and Phase 5.4 (she reconstructs the wh
 answer from first principles).
 
 ## Start of session — do this first
+
+> **Sync down first (two-machine sync).** Before step 1, pull the latest learner
+> state so you never overwrite work done on the other computer. If `<data root>`
+> is a git repo, run `git -C "<data root>" pull --rebase --autostash` (skip
+> silently if it is not a git repo). If the pull reports a conflict, STOP, tell
+> the learner which file conflicted, and resolve it together before teaching —
+> never start the lesson on a dirty/un-synced tree.
+
 1. Resolve the data root (above). Run `mkdir -p "<data root>/room-acoustics/lessons"`.
 2. If `<data root>/room-acoustics/progress.md` does **not** exist, create it by
    copying the repo's `progress.template.md` into that path (brand-new learner —
@@ -82,3 +90,18 @@ answer from first principles).
 
 If the learner has limited time today, do a shorter session and note it — never
 rush past an unverified concept just to "finish."
+
+## Sync up — the final action (two-machine sync)
+After all the end-of-session writes above are done, push the updated learner state
+so the other computer picks it up next time. If `<data root>` is a git repo, run:
+
+```bash
+git -C "<data root>" add -A
+git -C "<data root>" commit -m "room-acoustics: lesson <YYYY-MM-DD>"
+git -C "<data root>" push
+```
+
+Skip silently if `<data root>` is not a git repo, and skip the commit if there is
+nothing to commit. If `push` is rejected because the remote moved, run
+`git -C "<data root>" pull --rebase` then push again. Don't end the session with a
+successful commit left unpushed.
