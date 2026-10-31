@@ -6,17 +6,23 @@ independent threads in play: a **wisdom-traditions** thread
 matching, …). Each course is scoped to a single coherent subject;
 philosophy and practice are split where they'd otherwise blur.
 
-## Status snapshot (2026-05-27)
+## Status snapshot (2026-06-07)
 
 | Course | Status | Notes |
 |--------|--------|-------|
 | `buddhism-early-philosophy/` | 🟢 **Active** | Just landed (commit `6210570`). Pali Canon doctrinal foundations: Four Noble Truths → Three Marks → Five Aggregates → Dependent Origination → *nibbāna*. ~40 sessions, 10 phases. Philosophy only. |
 | `flow-matching/` | 🟢 **Active** | Just landed (this commit). From ODEs as generative models through Lipman 2023 (CFM), Liu 2023 (Rectified Flow), Tong 2024 (OT-CFM). ~25 sessions, 8 phases. 2-D toy distributions as the worked example throughout; PyTorch as oracle. Source PDFs at `/l/dttd/FlowStuff/`. |
 | `room-acoustics/` | 🟢 **Active** | Just landed. From "what is a pressure wave?" to evaluating real performance/speech spaces. ~30 sessions, 9 phases. Keystone = the **Schroeder frequency** (wave-below / ray-above). Pinned to one shoebox room (5×4×3 m) analyzed both ways + a concert-hall foil. Born from a real *Treble-vs-Odeon* question (`motivating-question.md`) — earns every term in that answer, then goes further to RT60/C80/STI measurement. Capstone a/b/c (Python from scratch / REW / dataset). |
+| `audio-codecs/` | 🟢 **Active** | Just landed. Course 1 of the **AI Music & Audio** curriculum (`curricula/ai-music-audio.md`). Raw waveforms → tokens & latents: brisk DSP → autoencoders → VQ-VAE → RVQ → SoundStream/EnCodec/DAC → **the discrete-token vs continuous-VAE fork** (keystone, `the-fork.md`) → semantic/acoustic tokens + eval. ~20 sessions, 8 phases (0–7). Pinned to the curriculum's shared ~2 s solo-piano clip, *heard* at every stage. Capstone a/b/c (CPU pretrained / Colab / local-GPU tiny-VQ-VAE). Next: `audio-codec-lms`, then `audio-diffusion-dit`. |
+| `audio-codec-lms/` | 🟢 **Active** | Just landed. Course 2 of the **AI Music & Audio** curriculum — the discrete-token (language-model) branch of course 1's fork. WaveNet → Jukebox → AudioLM (semantic+acoustic) → MusicLM (MuLan) → MusicGen (single-stage codebook patterns) → VampNet/MAGNeT (masked/NAR) → VALLE/MIDI-VALLE (codec-LM, *not* a DiT). ~25 sessions, 9 phases (0–8). Keystone = the **RVQ token grid** (`the-token-grid.md`). Continue/infill/condition the shared piano clip; tiered MusicGen/audiocraft capstone. Next: `audio-diffusion-dit`. |
+| `audio-diffusion-dit/` | 🟢 **Active** | Just landed. Course 3 (final) of the **AI Music & Audio** curriculum — the continuous-VAE (diffusion) branch of course 1's fork, **completing the curriculum**. Latent diffusion (AudioLDM → Tango → AudioLDM 2) → **the DiT** (patchify + adaLN-Zero) → Stable Audio (continuous-VAE + timing, *still a U-Net*) → **the U-Net→DiT swap** (Long-Form Latent Diffusion / Stable Audio Open) → rectified-flow MM-DiT (FluxMusic) → DiffRhythm / ACE-Step (LM-planner + DiT-renderer). ~25 sessions, 9 phases (0–8). Keystone = the **latent canvas** (`the-latent-canvas.md`); ships a self-contained `rectified-flow-primer.md` linking to `flow-matching/`. *Denoise* the shared piano clip; tiered Stable-Audio-Open/DiffRhythm capstone (a/b/c). |
 | `buddhism-mahayana-philosophy/` | ⚪ Planned | Direct sequel — Phase 8 of the early course (Abhidhamma sketch) sets up Nāgārjuna's critique. Mainstream Mahāyāna is the **largest** branch of Buddhism by adherents (East Asian + Tibetan). |
 | `buddhism-sutra-readings/` | 💭 Candidate | Close-reading course (Heart, Diamond, Lotus, Vimalakīrti, Laṅkāvatāra). Probably comes *after* the two philosophy courses. |
 | `buddhism-practices/` | 💭 Candidate (deferred) | Meditation, *śīla*, the Eightfold Path as instruction. JOS prefers philosophy first. Rajayana / Nanjō / "5 basic practices" thread fits here. |
 | `hindu-philosophy/` (working title) | 💭 Candidate | Upaniṣads + Advaita Vedānta (Śaṅkara). Home for "we are all eyes of God" (*ātman = Brahman*) and "God playing hide-and-seek with himself" (*līlā*). JOS is interested. |
+| `disentanglement/` | 🟢 **Active** | Just landed. Disentangled representation learning: InfoGAN → β-VAE → Burgess (information bottleneck) → FactorVAE / β-TCVAE (**isolating total correlation**) → **Locatello's impossibility result** → pitch/timbre audio (Luo). ~15–18 sessions, 9 phases (0–8). Two-part keystone = **the decomposition & the impossibility** (`the-decomposition.md`): TC is the disentanglement driver, but the objective alone can't identify factors without an inductive bias. Pinned to **dSprites** (latent traversals + MIG) with an audio pitch/timbre payoff; tiered a/b/c capstone (CPU dSprites / Colab multi-seed / local-GPU audio swap). Standalone; **enrichment** for the AI Music & Audio curriculum. Source of truth: new `music423-2023/disentanglement/` wiki. |
+| `audio-ssl-representations/` | 🟢 **Active** | Just landed. The **encoder side** the AI Music & Audio curriculum only ever treated *instrumentally* (as the source of "semantic tokens"). Self-supervised audio representation learning as a subject in its own right: contrastive (**wav2vec 2.0**) → masked prediction (**HuBERT**) → *the target shapes the representation* (data2vec / w2v-BERT / **BEST-RQ**) → music (**MERT**: EnCodec + CQT teachers) → **probing** → the resynthesis gap (not invertible, not disentangled). ~18–22 sessions, 8 phases (0–7). Two-part keystone = **the pretext task & the target** (`the-pretext-task.md`): SSL grows a *shadow of its prediction target*, so an understanding-grade encoder is neither invertible nor factor-disentangled. Pinned to the curriculum's shared **piano clip**, probed **layer by layer** (specialization curve as oracle); tiered a/b/c capstone (CPU probes / Colab two-encoder / local-GPU invert-and-listen). Standalone; **encoder-side enrichment** for AI Music & Audio and **sibling of `disentanglement/`**. Source of truth: `music423-2023/ai-music-audio-gen/` wiki. |
+| `neural-audio-resynthesis/` | 🟢 **Active** (capstone **meta-course**) | Just landed. The **integration course** — not a new body of theory but a *survey + drill-down* that ties the prerequisites/enrichments together for one express purpose: **creating and editing audio with neural methods.** Surveys the field (parametric/DDSP → codec-LM → continuous-VAE/DiT → resynthesis-as-editing), then **drills the load-bearing survivors** into the **encode→steer→decode** loop: a self-supervised conditioning representation (`audio-ssl-representations/`) + a disentangling inductive bias (`disentanglement/`) + a rectified-flow-DiT decoder (`flow-matching/` + `audio-diffusion-dit/`) = **the neural-audio-resynthesis paradigm** (static recording → steerable object), closing with the **no-reference evaluation challenge** and the open frontier. ~20–25 sessions, 9 phases (0–8), three acts (survey → drill-down → evaluation). Two-part keystone = **the resynthesis loop & the control problem** (`the-resynthesis-loop.md`): the latent is expressive but illegible; the game is winning back legible control. Pinned to the shared **piano clip** — *resynthesize a variation that preserves identity*, A/B listen (ear-first oracle); tiered a/b/c capstone (**RAVE on CPU** / Colab flow-conditioning / local-GPU MERT-latent DiT). **Plunge-in friendly — no hard prereq gates** (strong recommendations + recall-primers); **capstone enrichment** for AI Music & Audio. Source of truth: `music423-2023/ai-music-audio-gen/` wiki (+ diffusion, disentanglement, ddsp). Design spec: [`NeuralAudioResynthesisPlan.md`](NeuralAudioResynthesisPlan.md). |
 
 Legend: 🟢 active · ⚪ planned · 💭 candidate (not committed)
 
@@ -155,6 +161,80 @@ traditions' disagreement is worth meeting head-on, not blurred.
   light Python; (c) dataset/conceptual — no mic needed. Chosen
   partway through Phase 6.
 
+## Neural audio resynthesis — where it fits
+
+**Neural audio resynthesis is a standing end goal for this thread**
+(an upcoming talk was the proximate nudge, but it's one of many): replace
+parametric synthesis (FM, wavetable, physical modeling, spectral) with a
+**self-supervised learned latent** that captures a recording's tonal
+character, room acoustics, signal chain, and performer articulation
+*while minimizing entanglement* with the underlying composition, then
+resynthesize coherent variations with a **rectified-flow diffusion
+transformer** conditioned on that latent — turning static recordings into
+"fluid, adaptable, steerable objects." The `neural-audio-resynthesis/`
+meta-course is the eventual destination; the courses below are what it
+draws on.
+
+**Recommended study sequence (covers the paradigm, all already authored):**
+
+1. **`ai-foundations/`** *(prereq)* — MLP → Transformers → basic diffusion.
+2. **`flow-matching/`** — the **rectified-flow** training objective behind
+   the resynthesis generator (Liu 2023 is named explicitly there).
+3. **`audio-codecs/`** — raw audio → **continuous-VAE latent**; the
+   discrete-vs-continuous fork (resynthesis lives on the continuous side);
+   semantic-vs-acoustic, which first introduces SSL representations.
+4. **`audio-ssl-representations/`** — *how the conditioning representation
+   is learned without labels, and why it's neither invertible nor
+   disentangled* — the encoder side the paradigm rests on.
+5. **`audio-diffusion-dit/`** — the **rectified-flow MM-DiT** conditioned
+   on a continuous latent; *exactly* the resynthesis decoder architecture.
+6. **`disentanglement/`** — *minimizing the entanglement* between
+   attributes and composition. Its **Phase 8.4 ("the open frontier")**
+   names the program almost verbatim: self-supervised, decodable,
+   attribute-disentangled representations of *full recordings* — decoder
+   side (rectified-flow DiT / RAVE) mature, representation side unsolved.
+
+**Holes found → resolution:**
+
+- **`audio-ssl-representations/`** ✅ **built** (🟢 active). The genuine
+  gap: the curriculum touched SSL only as *the place semantic tokens come
+  from* (w2v-BERT in `audio-codecs`/`audio-codec-lms`) and never taught
+  self-supervised audio representation learning as a subject — yet the
+  resynthesis paradigm's *entire foundation* is "self-supervised learned
+  audio representations." Now a full ~18–22-session course (wav2vec 2.0 → HuBERT
+  → *the target shapes the representation* → MERT → probing → the
+  resynthesis gap), the **encoder-side sibling of `disentanglement/`**.
+  Two-part keystone (`the-pretext-task.md`): SSL grows a *shadow of its
+  prediction target*, so a great MIR encoder is **neither invertible nor
+  disentangled** — which is exactly what hands off to the meta-course.
+- **`neural-audio-resynthesis/`** — 🟢 **authored** as the **capstone meta-course**
+  (JOS's framing): not new theory but a *survey + drill-down* whose express
+  purpose is **creating and editing audio with neural methods.** It surveys the
+  field, then drills the **load-bearing survivors** into the **encode→steer→decode**
+  loop, composing them into the neural-audio-resynthesis paradigm: SSL conditioning
+  representation (`audio-ssl-representations/`) + disentangling inductive bias
+  (`disentanglement/`) + rectified-flow-DiT decoder (`flow-matching/` +
+  `audio-diffusion-dit/`), closing on the no-reference evaluation problem and the
+  open frontier. Two-part keystone (`the-resynthesis-loop.md`): the latent is
+  *expressive but illegible*; the game is winning back legible control. **Plunge-in
+  friendly — no hard prereq gates** (strong recommendations + recall-primers). Design
+  spec and resolved decisions: [`NeuralAudioResynthesisPlan.md`](NeuralAudioResynthesisPlan.md).
+
+**The dependency picture (what feeds the meta-course):**
+
+```
+  ai-foundations ─┬─▶ audio-codecs ─┬─▶ audio-codec-lms        (codec→LM paradigm)
+                  │                 └─▶ audio-diffusion-dit ──┐ (continuous-VAE→DiT paradigm)
+                  │                                            │
+  flow-matching ──┴──────────────────────────────────────────┤ (rectified-flow objective)
+                                                              │
+  disentanglement ──────────────── (what a latent encodes) ──┤
+  audio-ssl-representations ─────── (how it's learned) ───────┤
+                                                              ▼
+                                          neural-audio-resynthesis  (meta-course:
+                                          survey + drill-down → the neural-audio-resynthesis paradigm)
+```
+
 ## Wisdom-traditions seed (from colleague)
 
 These are the original notes JOS jotted down, separate from the
@@ -193,8 +273,14 @@ How each thread is being routed:
   philosophical-comparison value goes up sharply *after* the
   early-Buddhism course exists (so that "early Buddhism vs. Advaita
   Vedānta" becomes a live comparison rather than a wash).
-- **Modern-ML thread successors to `flow-matching/`** — natural
-  candidates if the thread continues: a Schrödinger-bridge course
-  (DSBM, SB-CFM), a flow-on-manifolds course, or pulling the
-  trigger on `claude-code-and-tools/` and `claude-app/` (already
-  ⚪ planned in the top-level README).
+- **Modern-ML thread successors to `flow-matching/`** — ✅
+  **`disentanglement/`** just landed (the representation side — what a VAE
+  latent encodes — enriching the AI Music & Audio curriculum). Remaining
+  candidates if the thread continues: a Schrödinger-bridge course (DSBM,
+  SB-CFM); a flow-on-manifolds course; or pulling the trigger on
+  `claude-code-and-tools/` and `claude-app/` (already ⚪ planned in the
+  top-level README).
+  *(Note: `flow-matching/` now links forward to `audio-diffusion-dit/`
+  — SD3 → FluxMusic's rectified-flow MM-DiT is where the thread lands in
+  audio, tracked in the `music423-2023/diffusion/` wiki — and to
+  `disentanglement/` for the representation side.)*
